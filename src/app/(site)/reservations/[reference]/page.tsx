@@ -83,7 +83,7 @@ export default async function ReservationStatusPage({
         <div className="shell">
           <Link
             href="/reserve"
-            className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-clay transition-colors hover:text-espresso"
+            className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-ink"
           >
             <ArrowLeft className="size-3" strokeWidth={1.5} />
             Reservations
@@ -93,7 +93,7 @@ export default async function ReservationStatusPage({
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
                 <StatusBadge status={reservation.status} />
-                <span className="text-[9px] uppercase tracking-[0.16em] text-clay">
+                <span className="text-[9px] uppercase tracking-[0.16em] text-taupe">
                   Reference {reservation.reference}
                 </span>
               </div>
@@ -102,13 +102,13 @@ export default async function ReservationStatusPage({
                   <>
                     Request
                     <br />
-                    <em className="italic text-terracotta">received.</em>
+                    <em className="italic text-rose">received.</em>
                   </>
                 ) : (
                   headline
                 )}
               </h1>
-              <p className="mt-5 max-w-lg text-[14px] leading-[1.8] text-clay">{intro}</p>
+              <p className="mt-5 max-w-lg text-[14px] leading-[1.8] text-taupe">{intro}</p>
 
               {isPending && (
                 <div className="mt-7 max-w-lg border border-[#b98a5e]/35 bg-[#b98a5e]/[0.07] p-4 text-[12px] leading-relaxed text-[#7d5735]">
@@ -121,7 +121,7 @@ export default async function ReservationStatusPage({
             </div>
 
             <div className="lg:col-span-4 lg:col-start-9">
-              <div className="relative aspect-[4/3] overflow-hidden bg-sand">
+              <div className="relative aspect-[4/3] overflow-hidden bg-linen">
                 <Image
                   src={images.interior}
                   alt="The front room at Café Pink"
@@ -139,13 +139,13 @@ export default async function ReservationStatusPage({
       <section className="py-12 sm:py-16">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <div className="border border-espresso/12 bg-white/45">
-              <div className="border-b border-espresso/10 px-5 py-4 sm:px-7">
-                <p className="text-[9px] uppercase tracking-[0.2em] text-clay">
+            <div className="border border-ink/12 bg-white/45">
+              <div className="border-b border-ink/10 px-5 py-4 sm:px-7">
+                <p className="text-[9px] uppercase tracking-[0.2em] text-taupe">
                   The details
                 </p>
               </div>
-              <dl className="grid grid-cols-2 gap-px bg-espresso/10 sm:grid-cols-4">
+              <dl className="grid grid-cols-2 gap-px bg-ink/10 sm:grid-cols-4">
                 <Detail icon={CalendarDays} label="Date">
                   {formatDateLabel(reservation.reservationDate, "EEE, d MMM")}
                 </Detail>
@@ -160,32 +160,32 @@ export default async function ReservationStatusPage({
                 </Detail>
               </dl>
               <div className="space-y-4 px-5 py-5 sm:px-7">
-                <div className="flex items-baseline justify-between gap-4 border-b border-espresso/[0.07] pb-3">
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-clay">Name</span>
-                  <span className="text-right text-[13px] text-espresso">
+                <div className="flex items-baseline justify-between gap-4 border-b border-ink/[0.07] pb-3">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-taupe">Name</span>
+                  <span className="text-right text-[13px] text-ink">
                     {reservation.guestName}
                   </span>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 border-b border-espresso/[0.07] pb-3">
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-clay">Mobile</span>
-                  <span className="text-right text-[13px] text-espresso">
+                <div className="flex items-baseline justify-between gap-4 border-b border-ink/[0.07] pb-3">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-taupe">Mobile</span>
+                  <span className="text-right text-[13px] text-ink">
                     {maskPhone(reservation.phone)}
                   </span>
                 </div>
                 {occasion && (
-                  <div className="flex items-baseline justify-between gap-4 border-b border-espresso/[0.07] pb-3">
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-clay">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-ink/[0.07] pb-3">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-taupe">
                       Occasion
                     </span>
-                    <span className="text-right text-[13px] text-espresso">{occasion}</span>
+                    <span className="text-right text-[13px] text-ink">{occasion}</span>
                   </div>
                 )}
                 {reservation.specialRequests && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.14em] text-clay">
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-taupe">
                       Special requests
                     </p>
-                    <p className="mt-2 text-[13px] leading-relaxed text-espresso/80">
+                    <p className="mt-2 text-[13px] leading-relaxed text-ink/80">
                       {reservation.specialRequests}
                     </p>
                   </div>
@@ -194,7 +194,7 @@ export default async function ReservationStatusPage({
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild variant="terracotta">
+              <Button asChild variant="rose">
                 <a
                   href={whatsAppLink(
                     settings.whatsapp,
@@ -229,12 +229,12 @@ export default async function ReservationStatusPage({
                 const done = index < activeStep;
                 const current = index === activeStep && !isCancelled;
                 return (
-                  <li key={step} className="flex gap-4 border-b border-espresso/10 py-4">
+                  <li key={step} className="flex gap-4 border-b border-ink/10 py-4">
                     <span
                       className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border text-[9px] ${
                         done || current
-                          ? "border-sage bg-sage text-cream"
-                          : "border-espresso/20 text-clay/60"
+                          ? "border-jade bg-jade text-cream"
+                          : "border-ink/20 text-taupe/60"
                       }`}
                     >
                       {done ? <Check className="size-2.5" strokeWidth={2} /> : index + 1}
@@ -242,13 +242,13 @@ export default async function ReservationStatusPage({
                     <div>
                       <p
                         className={`text-[12px] ${
-                          done || current ? "text-espresso" : "text-clay/70"
+                          done || current ? "text-ink" : "text-taupe/70"
                         }`}
                       >
                         {step}
                       </p>
                       {current && (
-                        <p className="mt-0.5 text-[10.5px] leading-relaxed text-clay">
+                        <p className="mt-0.5 text-[10.5px] leading-relaxed text-taupe">
                           {isPending
                             ? "The team is reviewing your request."
                             : "We've sent a confirmation on WhatsApp."}
@@ -260,11 +260,11 @@ export default async function ReservationStatusPage({
               })}
             </ol>
 
-            <div className="mt-8 border border-espresso/10 bg-parchment/60 p-5">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-espresso">
+            <div className="mt-8 border border-ink/10 bg-parchment/60 p-5">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-ink">
                 Finding us
               </p>
-              <p className="mt-2 text-[12px] leading-relaxed text-clay">
+              <p className="mt-2 text-[12px] leading-relaxed text-taupe">
                 {settings.address.line1}, {settings.address.line2}, {settings.address.city}{" "}
                 {settings.address.postalCode}.
               </p>
@@ -272,7 +272,7 @@ export default async function ReservationStatusPage({
                 href={settings.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-espresso underline decoration-espresso/25 underline-offset-4"
+                className="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-ink underline decoration-ink/25 underline-offset-4"
               >
                 Get directions
                 <ArrowUpRight className="size-3" strokeWidth={1.5} />
@@ -282,7 +282,7 @@ export default async function ReservationStatusPage({
             <div className="mt-6">
               <Link
                 href="/menu"
-                className="text-[11px] text-clay underline decoration-clay/30 underline-offset-4 transition-colors hover:text-espresso"
+                className="text-[11px] text-taupe underline decoration-taupe/30 underline-offset-4 transition-colors hover:text-ink"
               >
                 Have a look at the menu while you wait
               </Link>
@@ -291,13 +291,13 @@ export default async function ReservationStatusPage({
         </div>
       </section>
 
-      <section className="border-t border-espresso/10 py-12">
+      <section className="border-t border-ink/10 py-12">
         <div className="shell flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <p className="font-serif text-[24px] font-light text-espresso">
+            <p className="font-serif text-[24px] font-light text-ink">
               Planning another visit?
             </p>
-            <p className="mt-1 text-[12px] text-clay">
+            <p className="mt-1 text-[12px] text-taupe">
               We&apos;re open daily from 8 am. Walk-ins are always welcome at the bar.
             </p>
           </div>
@@ -324,11 +324,11 @@ function Detail({
 }) {
   return (
     <div className="bg-cream px-4 py-4 sm:px-5">
-      <dt className="flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.16em] text-clay">
+      <dt className="flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.16em] text-taupe">
         <Icon className="size-3" strokeWidth={1.5} />
         {label}
       </dt>
-      <dd className="mt-1.5 font-serif text-[17px] text-espresso">{children}</dd>
+      <dd className="mt-1.5 font-serif text-[17px] text-ink">{children}</dd>
     </div>
   );
 }

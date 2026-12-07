@@ -114,7 +114,7 @@ export function GalleryGrid({
               <button
                 type="button"
                 onClick={() => move(-1)}
-                className="absolute left-3 top-[40%] flex size-10 items-center justify-center rounded-full bg-cream/90 text-espresso transition-colors hover:bg-cream"
+                className="absolute left-3 top-[40%] flex size-10 items-center justify-center rounded-full bg-cream/90 text-ink transition-colors hover:bg-cream"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="size-5" strokeWidth={1.5} />
@@ -122,7 +122,7 @@ export function GalleryGrid({
               <button
                 type="button"
                 onClick={() => move(1)}
-                className="absolute right-3 top-[40%] flex size-10 items-center justify-center rounded-full bg-cream/90 text-espresso transition-colors hover:bg-cream"
+                className="absolute right-3 top-[40%] flex size-10 items-center justify-center rounded-full bg-cream/90 text-ink transition-colors hover:bg-cream"
                 aria-label="Next image"
               >
                 <ChevronRight className="size-5" strokeWidth={1.5} />

@@ -37,7 +37,7 @@ export function Hero() {
             </p>
 
             <div className="mt-10 flex animate-fade-up flex-wrap items-center gap-x-8 gap-y-5 [animation-delay:380ms]">
-              <Button asChild size="lg" variant="terracotta">
+              <Button asChild size="lg" variant="rose">
                 <Link href="/reserve">
                   Reserve a table
                   <ArrowUpRight className="size-4" strokeWidth={1.5} />

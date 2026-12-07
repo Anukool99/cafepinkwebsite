@@ -11,6 +11,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-ink text-cream hover:bg-rose active:bg-[#7c0f45]",
+        rose:
+          "bg-rose text-cream hover:bg-[#7c0f45] active:bg-[#6b0c3b]",
         terracotta:
           "bg-rose text-cream hover:bg-[#7c0f45] active:bg-[#6b0c3b]",
         outline:

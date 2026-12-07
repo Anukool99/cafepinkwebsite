@@ -15,7 +15,7 @@ import { whatsAppLink } from "@/lib/utils";
 export const metadata = {
   title: "Reserve a table",
   description:
-    "Request a table at Café Pink, Indiranagar. Choose your date, party size and seating time — we confirm every booking personally on WhatsApp.",
+    "Request a table at Caf� Pink, Indiranagar. Choose your date, party size and seating time � we confirm every booking personally on WhatsApp.",
 };
 
 const notes = [
@@ -70,46 +70,49 @@ export default async function ReservePage() {
 
   return (
     <>
-      <section className="border-b border-espresso/10 bg-parchment pb-12 pt-24 sm:pb-14 sm:pt-28">
+      <section className="border-b border-ink/10 bg-parchment pb-14 pt-[122px] sm:pb-16 sm:pt-[146px]">
         <div className="shell">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="eyebrow">Reservations</p>
-              <h1 className="display mt-4 text-[clamp(2.9rem,6vw,5rem)]">
+              <div className="flex items-center gap-3.5">
+                <span className="h-px w-8 bg-gold/70" aria-hidden />
+                <p className="eyebrow">Reservations</p>
+              </div>
+              <h1 className="display mt-5 text-[clamp(2.9rem,6vw,5rem)] text-ink">
                 A table, held
                 <br />
-                <em className="italic text-terracotta">for you.</em>
+                <em className="italic text-rose">for you.</em>
               </h1>
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <p className="max-w-sm text-[14px] leading-[1.8] text-clay">
+              <p className="max-w-sm text-[13px] leading-[1.95] text-taupe">
                 We take bookings up to {settings.reservation.advanceBookingDays} days ahead.
-                Every request is read by a person, and confirmed on WhatsApp — usually
+                Every request is read by a person, and confirmed on WhatsApp � usually
                 within the hour.
               </p>
-              <div className="mt-4 flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-clay">
-                <span className="size-1 rounded-full bg-sage" />
-                Open daily · {settings.reservation.specialNotice}
+              <div className="mt-5 flex items-center gap-2 text-[8px] uppercase tracking-[0.22em] text-taupe">
+                <span className="size-1 rounded-full bg-jade" />
+                Open daily � {settings.reservation.specialNotice}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-14 sm:py-18 lg:py-24">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <div className="border border-espresso/12 bg-white/45 p-5 sm:p-8">
-              <div className="mb-7 flex items-start justify-between gap-4 border-b border-espresso/10 pb-5">
+            <div className="border border-gold/30 bg-white/40 p-5 sm:p-9">
+              <div className="mb-8 flex items-start justify-between gap-4 border-b border-ink/10 pb-6">
                 <div>
-                  <h2 className="font-serif text-[26px] font-light tracking-[-0.02em]">
+                  <h2 className="font-serif text-[27px] font-light tracking-[-0.015em] text-ink">
                     Request a table
                   </h2>
-                  <p className="mt-1 text-[11.5px] text-clay">
+                  <p className="mt-1.5 text-[11.5px] text-taupe">
                     Takes about a minute. No card, no deposit.
                   </p>
                 </div>
-                <span className="hidden text-[9px] uppercase tracking-[0.16em] text-clay/60 sm:block">
+                <span className="hidden text-[8px] uppercase tracking-[0.22em] text-gold sm:block">
                   Est. 2019
                 </span>
               </div>
@@ -127,35 +130,36 @@ export default async function ReservePage() {
 
           <aside className="lg:col-span-5">
             <div className="lg:sticky lg:top-24">
-              <div className="relative aspect-[4/3] overflow-hidden bg-sand">
+              <div className="frame-gold"><div className="relative aspect-[4/3] overflow-hidden bg-linen">
                 <Image
                   src={images.table}
-                  alt="A table with coffee at Café Pink"
+                  alt="A table with coffee at Caf� Pink"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
                 <p className="absolute bottom-4 left-4 right-4 font-serif text-[17px] italic leading-snug text-cream/90">
                   &ldquo;The best seat in the house is the one by the window, at four
                   o&apos;clock.&rdquo;
                 </p>
+                </div>
               </div>
 
               <div className="mt-8">
-                <p className="eyebrow">Good to know</p>
+                <div className="flex items-center gap-3"><span className="h-px w-6 bg-gold/70" aria-hidden /><p className="eyebrow">Good to know</p></div>
                 <dl className="mt-5 space-y-5">
                   {notes.map((note) => (
                     <div key={note.title} className="flex gap-3.5">
-                      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center border border-espresso/12 text-terracotta">
+                      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center border border-gold/40 text-rose">
                         <note.icon className="size-3.5" strokeWidth={1.4} />
                       </span>
                       <div>
-                        <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-espresso">
+                        <dt className="text-[9px] font-normal uppercase tracking-[0.2em] text-ink">
                           {note.title}
                         </dt>
-                        <dd className="mt-1 text-[12px] leading-relaxed text-clay">
+                        <dd className="mt-1.5 text-[11.5px] leading-[1.85] text-taupe">
                           {note.body}
                         </dd>
                       </div>
@@ -164,34 +168,34 @@ export default async function ReservePage() {
                 </dl>
               </div>
 
-              <div className="mt-8 border-t border-espresso/10 pt-6">
+              <div className="mt-8 border-t border-ink/10 pt-6">
                 <p className="eyebrow">Would rather talk?</p>
                 <div className="mt-3 flex flex-col gap-2.5">
                   <a
                     href={whatsAppLink(settings.whatsapp, `Hello ${settings.name}, I'd like help with a reservation.`)}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 text-[13px] text-espresso/80 transition-colors hover:text-terracotta"
+                    className="flex items-center gap-2.5 text-[13px] text-ink/80 transition-colors hover:text-rose"
                   >
                     <MessageCircle className="size-4" strokeWidth={1.5} />
                     WhatsApp the reservation desk
                   </a>
                   <a
                     href={`tel:${settings.phone.replace(/\s/g, "")}`}
-                    className="flex items-center gap-2.5 text-[13px] text-espresso/80 transition-colors hover:text-terracotta"
+                    className="flex items-center gap-2.5 text-[13px] text-ink/80 transition-colors hover:text-rose"
                   >
                     <Phone className="size-4" strokeWidth={1.5} />
                     {settings.phone}
                   </a>
                 </div>
-                <p className="mt-4 text-[11px] leading-relaxed text-clay/80">
+                <p className="mt-4 text-[11px] leading-relaxed text-taupe/80">
                   Still deciding? Look at{" "}
-                  <Link href="/menu" className="underline underline-offset-4 hover:text-espresso">
+                  <Link href="/menu" className="underline underline-offset-4 hover:text-ink">
                     the menu
                   </Link>
                   , or read a little{" "}
-                  <Link href="/story" className="underline underline-offset-4 hover:text-espresso">
-                    about the café
+                  <Link href="/story" className="underline underline-offset-4 hover:text-ink">
+                    about the caf�
                   </Link>
                   .
                 </p>

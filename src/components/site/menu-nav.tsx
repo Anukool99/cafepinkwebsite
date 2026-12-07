@@ -30,11 +30,11 @@ export function MenuNav({ categories }: { categories: MenuCategory[] }) {
   }, [categories]);
 
   return (
-    <div className="sticky top-[76px] z-30 border-y border-espresso/10 bg-porcelain/94 backdrop-blur-md">
+    <div className="sticky top-[74px] z-30 border-y border-ink/[0.08] bg-porcelain/95 backdrop-blur-xl lg:top-[88px]">
       <div className="shell flex items-center justify-between gap-6">
         <nav
           aria-label="Menu categories"
-          className="flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-1 overflow-x-auto py-3.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {categories.map((category) => (
             <a
@@ -43,17 +43,17 @@ export function MenuNav({ categories }: { categories: MenuCategory[] }) {
               onClick={() => setActive(category.slug)}
               aria-current={active === category.slug ? "true" : undefined}
               className={cn(
-                "whitespace-nowrap border-b-2 px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors sm:px-4",
+                "whitespace-nowrap border-b px-3 py-2 text-[9px] font-normal uppercase tracking-[0.2em] transition-colors sm:px-4",
                 active === category.slug
-                  ? "border-terracotta text-espresso"
-                  : "border-transparent text-clay hover:text-espresso",
+                  ? "border-rose text-rose"
+                  : "border-transparent text-taupe hover:text-ink",
               )}
             >
               {category.name}
             </a>
           ))}
         </nav>
-        <div className="hidden shrink-0 items-center gap-3 text-[9px] uppercase tracking-[0.16em] text-clay lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 text-[8px] uppercase tracking-[0.2em] text-taupe lg:flex">
           <span className="flex size-[13px] items-center justify-center border border-[#556b4a]">
             <span className="size-1.5 rounded-full bg-[#556b4a]" />
           </span>

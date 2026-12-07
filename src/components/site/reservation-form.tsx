@@ -261,9 +261,9 @@ export function ReservationForm({
   return (
     <form onSubmit={onSubmit} className="space-y-9" noValidate>
       <fieldset className="space-y-5" disabled={submitting}>
-        <legend className="flex w-full items-baseline gap-3 border-b border-espresso/10 pb-3">
-          <span className="font-serif text-[11px] tabular-nums text-terracotta">01</span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-espresso">
+        <legend className="flex w-full items-baseline gap-3 border-b border-ink/10 pb-3">
+          <span className="font-serif text-[11px] tabular-nums text-rose">01</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink">
             Who&apos;s joining
           </span>
         </legend>
@@ -306,7 +306,7 @@ export function ReservationForm({
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="email">
-              Email <span className="normal-case tracking-normal text-clay/60">(optional)</span>
+              Email <span className="normal-case tracking-normal text-taupe/60">(optional)</span>
             </Label>
             <Input
               id="email"
@@ -329,7 +329,7 @@ export function ReservationForm({
               <button
                 type="button"
                 onClick={() => setValue("partySize", Math.max(1, partySize - 1))}
-                className="flex size-11 shrink-0 items-center justify-center border border-espresso/15 bg-white/60 text-espresso transition-colors hover:border-espresso/40 disabled:opacity-40"
+                className="flex size-11 shrink-0 items-center justify-center border border-ink/15 bg-white/60 text-ink transition-colors hover:border-ink/40 disabled:opacity-40"
                 aria-label="Fewer guests"
                 disabled={partySize <= 1}
               >
@@ -353,14 +353,14 @@ export function ReservationForm({
               <button
                 type="button"
                 onClick={() => setValue("partySize", Math.min(maxPartySize, partySize + 1))}
-                className="flex size-11 shrink-0 items-center justify-center border border-espresso/15 bg-white/60 text-espresso transition-colors hover:border-espresso/40 disabled:opacity-40"
+                className="flex size-11 shrink-0 items-center justify-center border border-ink/15 bg-white/60 text-ink transition-colors hover:border-ink/40 disabled:opacity-40"
                 aria-label="More guests"
                 disabled={partySize >= maxPartySize}
               >
                 <Plus className="size-3.5" strokeWidth={1.5} />
               </button>
             </div>
-            <p className="mt-1.5 flex items-center gap-1.5 text-[10px] text-clay/70">
+            <p className="mt-1.5 flex items-center gap-1.5 text-[10px] text-taupe/70">
               <Users className="size-3" strokeWidth={1.5} />
               For {maxPartySize + 1} or more, please message us on WhatsApp.
             </p>
@@ -369,9 +369,9 @@ export function ReservationForm({
       </fieldset>
 
       <fieldset className="space-y-5" disabled={submitting}>
-        <legend className="flex w-full items-baseline gap-3 border-b border-espresso/10 pb-3">
-          <span className="font-serif text-[11px] tabular-nums text-terracotta">02</span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-espresso">
+        <legend className="flex w-full items-baseline gap-3 border-b border-ink/10 pb-3">
+          <span className="font-serif text-[11px] tabular-nums text-rose">02</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink">
             When you&apos;ll join us
           </span>
         </legend>
@@ -384,15 +384,15 @@ export function ReservationForm({
                 <button
                   type="button"
                   className={cn(
-                    "flex h-11 flex-1 items-center justify-between border border-espresso/15 bg-white/60 px-3.5 text-left text-sm text-espresso transition-colors hover:border-espresso/35",
+                    "flex h-11 flex-1 items-center justify-between border border-ink/15 bg-white/60 px-3.5 text-left text-sm text-ink transition-colors hover:border-ink/35",
                     errors.reservationDate && "border-[#9c4132]",
                   )}
                 >
                   <span className="flex items-center gap-2.5">
-                    <CalendarDays className="size-4 text-clay" strokeWidth={1.4} />
+                    <CalendarDays className="size-4 text-taupe" strokeWidth={1.4} />
                     {format(toDate(date), "EEE, d MMMM yyyy")}
                   </span>
-                  <span className="text-[9px] uppercase tracking-[0.14em] text-clay">Change</span>
+                  <span className="text-[9px] uppercase tracking-[0.14em] text-taupe">Change</span>
                 </button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-1">
@@ -423,8 +423,8 @@ export function ReservationForm({
                   className={cn(
                     "h-11 whitespace-nowrap border px-3 text-[9px] font-medium uppercase tracking-[0.12em] transition-colors",
                     date === entry.value
-                      ? "border-espresso bg-espresso text-cream"
-                      : "border-espresso/15 bg-white/40 text-espresso/70 hover:border-espresso/35",
+                      ? "border-ink bg-ink text-cream"
+                      : "border-ink/15 bg-white/40 text-ink/70 hover:border-ink/35",
                   )}
                 >
                   {entry.label}
@@ -439,7 +439,7 @@ export function ReservationForm({
           <div className="mb-2 flex items-end justify-between gap-4">
             <Label className="mb-0">Seating time</Label>
             {availability?.isOpen && (
-              <span className="flex items-center gap-1.5 pb-0.5 text-[9px] uppercase tracking-[0.12em] text-clay">
+              <span className="flex items-center gap-1.5 pb-0.5 text-[9px] uppercase tracking-[0.12em] text-taupe">
                 <Clock3 className="size-3" strokeWidth={1.5} />
                 {availability.slots.filter((slot) => slot.status === "available" || slot.status === "limited").length} seatings open
               </span>
@@ -451,7 +451,7 @@ export function ReservationForm({
               {Array.from({ length: 8 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-11 animate-pulse border border-espresso/10 bg-sand/60"
+                  className="h-11 animate-pulse border border-ink/10 bg-linen/60"
                 />
               ))}
             </div>
@@ -467,7 +467,7 @@ export function ReservationForm({
               </button>
             </div>
           ) : !availability?.isOpen ? (
-            <div className="border border-espresso/10 bg-white/40 p-4 text-[12px] leading-relaxed text-clay">
+            <div className="border border-ink/10 bg-white/40 p-4 text-[12px] leading-relaxed text-taupe">
               {availability?.closedReason ?? "We're not taking bookings for this date."}
               <div className="mt-3 flex flex-wrap gap-2">
                 {quickDates.map((entry) => (
@@ -475,7 +475,7 @@ export function ReservationForm({
                     key={entry.label}
                     type="button"
                     onClick={() => setValue("reservationDate", entry.value)}
-                    className="border border-espresso/15 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.12em] text-espresso/70 transition-colors hover:border-espresso/40"
+                    className="border border-ink/15 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.12em] text-ink/70 transition-colors hover:border-ink/40"
                   >
                     {entry.label}
                   </button>
@@ -483,7 +483,7 @@ export function ReservationForm({
               </div>
             </div>
           ) : !hasSelectableSlot ? (
-            <div className="border border-espresso/10 bg-white/40 p-4 text-[12px] leading-relaxed text-clay">
+            <div className="border border-ink/10 bg-white/40 p-4 text-[12px] leading-relaxed text-taupe">
               Every seating on this date is taken or has already passed. Try the next
               day — or call us and we&apos;ll see what we can do.
             </div>
@@ -491,7 +491,7 @@ export function ReservationForm({
             <div className="space-y-4">
               {groupedSlots.map((group) => (
                 <div key={group.label}>
-                  <p className="mb-2 text-[9px] font-medium uppercase tracking-[0.16em] text-clay/60">
+                  <p className="mb-2 text-[9px] font-medium uppercase tracking-[0.16em] text-taupe/60">
                     {group.label}
                   </p>
                   <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -511,14 +511,14 @@ export function ReservationForm({
             </div>
           )}
           <FieldError>{errors.reservationTime?.message}</FieldError>
-          <p className="mt-3 text-[10px] leading-relaxed text-clay/70">{specialNotice}</p>
+          <p className="mt-3 text-[10px] leading-relaxed text-taupe/70">{specialNotice}</p>
         </div>
       </fieldset>
 
       <fieldset className="space-y-5" disabled={submitting}>
-        <legend className="flex w-full items-baseline gap-3 border-b border-espresso/10 pb-3">
-          <span className="font-serif text-[11px] tabular-nums text-terracotta">03</span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-espresso">
+        <legend className="flex w-full items-baseline gap-3 border-b border-ink/10 pb-3">
+          <span className="font-serif text-[11px] tabular-nums text-rose">03</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink">
             Anything we should know
           </span>
         </legend>
@@ -546,7 +546,7 @@ export function ReservationForm({
         <div>
           <Label htmlFor="specialRequests">
             Special requests{" "}
-            <span className="normal-case tracking-normal text-clay/60">(optional)</span>
+            <span className="normal-case tracking-normal text-taupe/60">(optional)</span>
           </Label>
           <Textarea
             id="specialRequests"
@@ -587,7 +587,7 @@ export function ReservationForm({
         </div>
       )}
 
-      <div className="border-t border-espresso/10 pt-6">
+      <div className="border-t border-ink/10 pt-6">
         <Button type="submit" size="lg" className="w-full" disabled={submitting || loadingSlots}>
           {submitting ? (
             <>
@@ -601,7 +601,7 @@ export function ReservationForm({
             </>
           )}
         </Button>
-        <p className="mt-3 text-center text-[10px] leading-relaxed text-clay/70">
+        <p className="mt-3 text-center text-[10px] leading-relaxed text-taupe/70">
           This is a request, not a confirmed booking. We&apos;ll reply on WhatsApp to
           confirm your table, usually within the hour.
         </p>
@@ -629,15 +629,15 @@ function SlotButton({
       className={cn(
         "relative flex h-11 items-center justify-center gap-1.5 border text-[12px] transition-colors",
         selected
-          ? "border-espresso bg-espresso text-cream"
+          ? "border-ink bg-ink text-cream"
           : disabled
-            ? "cursor-not-allowed border-espresso/[0.07] bg-transparent text-espresso/25 line-through"
-            : "border-espresso/15 bg-white/40 text-espresso/80 hover:border-espresso/40 hover:bg-white/70",
+            ? "cursor-not-allowed border-ink/[0.07] bg-transparent text-ink/25 line-through"
+            : "border-ink/15 bg-white/40 text-ink/80 hover:border-ink/40 hover:bg-white/70",
       )}
     >
       {slot.label}
       {slot.status === "limited" && !selected && (
-        <span className="absolute right-1.5 top-1.5 size-1 rounded-full bg-terracotta" />
+        <span className="absolute right-1.5 top-1.5 size-1 rounded-full bg-rose" />
       )}
       {slot.status === "full" && <span className="sr-only">Fully booked</span>}
     </button>

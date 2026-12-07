@@ -31,7 +31,7 @@ export function VegBadge({
         )}
       </span>
       {withLabel && (
-        <span className="text-[9px] uppercase tracking-[0.14em] text-clay">
+        <span className="text-[9px] uppercase tracking-[0.14em] text-taupe">
           {vegetarian ? "Veg" : "Non-veg"}
         </span>
       )}

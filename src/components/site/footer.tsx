@@ -12,12 +12,12 @@ export function Footer({ settings }: { settings: CafeSettings }) {
   const hours = formatHoursLines(settings.hours);
 
   return (
-    <footer className="grain bg-espresso text-cream">
-      <div className="shell relative z-[2] py-16 lg:py-20">
-        <div className="grid gap-12 border-b border-cream/12 pb-14 lg:grid-cols-12 lg:gap-8">
+    <footer className="grain bg-ink text-cream">
+      <div className="shell relative z-[2] py-18 lg:py-24">
+        <div className="grid gap-14 border-b border-cream/10 pb-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Logo name={settings.name} tone="light" />
-            <p className="mt-6 max-w-xs text-[13px] leading-relaxed text-cream/55">
+            <p className="mt-7 max-w-xs text-[12.5px] leading-[1.95] text-cream/50">
               {settings.description}
             </p>
             <div className="mt-8 flex items-center gap-3">
@@ -26,7 +26,7 @@ export function Footer({ settings }: { settings: CafeSettings }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="flex size-9 items-center justify-center border border-cream/15 text-cream/70 transition-colors hover:border-cream/40 hover:text-cream"
+                className="flex size-9 items-center justify-center border border-cream/15 text-cream/60 transition-colors duration-400 hover:border-gold/60 hover:text-cream"
               >
                 <InstagramIcon className="size-4" />
               </a>
@@ -35,7 +35,7 @@ export function Footer({ settings }: { settings: CafeSettings }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="flex size-9 items-center justify-center border border-cream/15 text-cream/70 transition-colors hover:border-cream/40 hover:text-cream"
+                className="flex size-9 items-center justify-center border border-cream/15 text-cream/60 transition-colors duration-400 hover:border-gold/60 hover:text-cream"
               >
                 <FacebookIcon className="size-4" />
               </a>
@@ -44,7 +44,7 @@ export function Footer({ settings }: { settings: CafeSettings }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="WhatsApp"
-                className="flex size-9 items-center justify-center border border-cream/15 text-cream/70 transition-colors hover:border-cream/40 hover:text-cream"
+                className="flex size-9 items-center justify-center border border-cream/15 text-cream/60 transition-colors duration-400 hover:border-gold/60 hover:text-cream"
               >
                 <MessageCircle className="size-4" strokeWidth={1.25} />
               </a>
@@ -52,15 +52,15 @@ export function Footer({ settings }: { settings: CafeSettings }) {
           </div>
 
           <div className="lg:col-span-2 lg:col-start-6">
-            <p className="text-[9px] font-medium uppercase tracking-[0.26em] text-cream/35">
+            <p className="text-[8px] font-normal uppercase tracking-[0.3em] text-gold/70">
               Explore
             </p>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-6 space-y-3.5">
               {siteContent.nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[13px] text-cream/65 transition-colors hover:text-cream"
+                    className="text-[12.5px] text-cream/60 transition-colors hover:text-cream"
                   >
                     {item.label}
                   </Link>
@@ -69,7 +69,7 @@ export function Footer({ settings }: { settings: CafeSettings }) {
               <li>
                 <Link
                   href="/reserve"
-                  className="inline-flex items-center gap-1 text-[13px] text-cream/65 transition-colors hover:text-cream"
+                  className="inline-flex items-center gap-1.5 text-[12.5px] text-cream/60 transition-colors hover:text-cream"
                 >
                   Reservations
                   <ArrowUpRight className="size-3" strokeWidth={1.5} />
@@ -79,10 +79,10 @@ export function Footer({ settings }: { settings: CafeSettings }) {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-[9px] font-medium uppercase tracking-[0.26em] text-cream/35">
+            <p className="text-[8px] font-normal uppercase tracking-[0.3em] text-gold/70">
               Visit
             </p>
-            <address className="mt-5 space-y-1.5 text-[13px] not-italic leading-relaxed text-cream/65">
+            <address className="mt-6 space-y-1.5 text-[12.5px] not-italic leading-[1.9] text-cream/60">
               <p>{settings.address.line1}</p>
               <p>{settings.address.line2}</p>
               <p>
@@ -92,13 +92,13 @@ export function Footer({ settings }: { settings: CafeSettings }) {
             <div className="mt-5 space-y-2">
               <a
                 href={`tel:${settings.phone.replace(/\s/g, "")}`}
-                className="block text-[13px] text-cream/65 transition-colors hover:text-cream"
+                className="block text-[12.5px] text-cream/60 transition-colors hover:text-cream"
               >
                 {settings.phone}
               </a>
               <a
                 href={`mailto:${settings.email}`}
-                className="block text-[13px] text-cream/65 transition-colors hover:text-cream"
+                className="block text-[12.5px] text-cream/60 transition-colors hover:text-cream"
               >
                 {settings.email}
               </a>
@@ -106,29 +106,30 @@ export function Footer({ settings }: { settings: CafeSettings }) {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-[9px] font-medium uppercase tracking-[0.26em] text-cream/35">
+            <p className="text-[8px] font-normal uppercase tracking-[0.3em] text-gold/70">
               Opening hours
             </p>
-            <dl className="mt-5 space-y-2.5">
+            <dl className="mt-6 space-y-3">
               {hours.map((line) => (
                 <div
                   key={line.days}
-                  className="flex items-baseline justify-between gap-4 border-b border-cream/[0.06] pb-2.5 text-[12px]"
+                  className="flex items-baseline justify-between gap-4 border-b border-cream/[0.07] pb-3 text-[11.5px]"
                 >
-                  <dt className="text-cream/45">{line.days}</dt>
-                  <dd className="text-cream/75">{line.hours}</dd>
+                  <dt className="text-cream/40">{line.days}</dt>
+                  <dd className="text-cream/70">{line.hours}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-7 text-[10px] uppercase tracking-[0.18em] text-cream/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-8 text-[8px] uppercase tracking-[0.24em] text-cream/30 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {settings.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <span>Indiranagar, Bengaluru</span>
+            <span className="hidden h-3 w-px bg-cream/15 sm:block" />
             <Link href="/admin" className="transition-colors hover:text-cream/70">
               Staff
             </Link>
