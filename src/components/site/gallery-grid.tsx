@@ -55,7 +55,7 @@ export function GalleryGrid({
     <>
       <div
         className={cn(
-          "grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-2.5 sm:auto-rows-[200px] sm:gap-3 lg:auto-rows-[230px] lg:grid-cols-4",
+          "grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[210px] sm:gap-4 lg:auto-rows-[245px] lg:grid-cols-4",
           className,
         )}
       >
@@ -65,7 +65,7 @@ export function GalleryGrid({
             type="button"
             onClick={() => setActive(index)}
             className={cn(
-              "group relative overflow-hidden bg-sand text-left",
+              "group relative overflow-hidden bg-linen text-left",
               spanClass[image.span ?? "normal"],
             )}
             aria-label={`Open image: ${image.alt}`}
@@ -78,9 +78,9 @@ export function GalleryGrid({
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"
             />
-            <div className="absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/25" />
+            <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/35" />
             <div className="absolute inset-x-0 bottom-0 flex translate-y-2 items-center justify-between gap-3 p-4 opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100">
-              <span className="text-[10px] uppercase leading-relaxed tracking-[0.14em] text-cream/90">
+              <span className="text-[10px] uppercase leading-relaxed tracking-[0.14em] text-cream">
                 {image.alt}
               </span>
               <Expand className="size-3.5 shrink-0 text-cream/80" strokeWidth={1.5} />
@@ -90,11 +90,11 @@ export function GalleryGrid({
       </div>
 
       <Dialog open={active !== null} onOpenChange={(open) => !open && setActive(null)}>
-        <DialogContent className="max-w-5xl border-cream/10 bg-espresso p-2 sm:p-3">
+        <DialogContent className="max-w-5xl border-cream/10 bg-ink p-2 sm:p-3">
           <DialogTitle className="sr-only">{current?.alt ?? "Gallery"}</DialogTitle>
           {current && (
             <div className="relative">
-              <div className="relative flex max-h-[72vh] min-h-[240px] items-center justify-center overflow-hidden bg-espresso">
+              <div className="relative flex max-h-[72vh] min-h-[240px] items-center justify-center overflow-hidden bg-ink">
                 <Image
                   src={current.src}
                   alt={current.alt}

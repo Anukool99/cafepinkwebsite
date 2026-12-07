@@ -9,11 +9,11 @@ export function Toaster() {
       offset={20}
       toastOptions={{
         style: {
-          background: "#33251F",
-          color: "#F8F5EF",
-          border: "1px solid rgba(248,245,239,0.14)",
-          borderRadius: "2px",
-          fontFamily: "var(--font-dm-sans), sans-serif",
+          background: "#241B1E",
+          color: "#FCFAF7",
+          border: "1px solid rgba(252,250,247,0.14)",
+          borderRadius: "0px",
+          fontFamily: "var(--font-jost), sans-serif",
           fontSize: "13px",
           letterSpacing: "0.01em",
           padding: "12px 16px",

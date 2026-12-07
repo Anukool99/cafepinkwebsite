@@ -20,14 +20,14 @@ export function VegBadge({
       <span
         className={cn(
           "flex size-[13px] items-center justify-center border",
-          vegetarian ? "border-[#5d7a4c]" : "border-[#9c5a3c]",
+          vegetarian ? "border-[#556b4a]" : "border-[#8c2f39]",
         )}
         aria-hidden
       >
         {vegetarian ? (
-          <span className="size-1.5 rounded-full bg-[#5d7a4c]" />
+          <span className="size-1.5 rounded-full bg-[#556b4a]" />
         ) : (
-          <span className="h-0 w-0 border-x-[3.5px] border-b-[6px] border-x-transparent border-b-[#9c5a3c]" />
+          <span className="h-0 w-0 border-x-[3.5px] border-b-[6px] border-x-transparent border-b-[#8c2f39]" />
         )}
       </span>
       {withLabel && (

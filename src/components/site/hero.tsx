@@ -2,62 +2,103 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { LogoMark } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
 import { siteContent, images } from "@/lib/config/content";
 
 export function Hero() {
   return (
-    <section id="top" className="relative min-h-[94svh] overflow-hidden bg-espresso">
-      <Image
-        src={images.hero}
-        alt="Sunlit café interior with marble tables and warm timber"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/55 to-espresso/10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/10 to-espresso/30" />
+    <section
+      id="top"
+      className="relative overflow-hidden bg-porcelain pb-16 pt-[104px] sm:pt-[120px] lg:pb-24 lg:pt-[132px]"
+    >
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-48 -top-40 size-[620px] rounded-full bg-blush/25 blur-[140px]" />
+        <div className="absolute -left-40 bottom-0 size-[460px] rounded-full bg-linen/70 blur-[130px]" />
+      </div>
 
-      <div className="shell relative flex min-h-[94svh] flex-col justify-end pb-9 pt-32 sm:pb-12">
-        <div className="max-w-4xl">
-          <p className="eyebrow animate-fade-up text-cream/55 [animation-delay:100ms]">
-            {siteContent.hero.kicker}
-          </p>
-          <h1 className="display animate-fade-up mt-5 text-[clamp(3.2rem,8.4vw,7.2rem)] text-cream [animation-delay:200ms] sm:mt-7">
-            {siteContent.hero.titleTop}
-            <br />
-            <span className="italic text-blush">{siteContent.hero.titleAccent}</span>
-          </h1>
-          <div className="mt-7 flex flex-col gap-8 sm:mt-9 sm:flex-row sm:items-end sm:justify-between">
-            <p className="max-w-sm animate-fade-up text-[14px] leading-relaxed text-cream/70 [animation-delay:350ms] sm:text-[15px]">
+      <div className="shell relative">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <div className="flex animate-fade-in items-center gap-4">
+              <LogoMark className="size-11" />
+              <span className="h-px w-10 bg-gold/60" />
+              <p className="eyebrow text-[8px]">{siteContent.hero.kicker}</p>
+            </div>
+
+            <h1 className="display mt-8 animate-fade-up text-[clamp(3.3rem,7.2vw,6.4rem)] text-ink [animation-delay:120ms]">
+              Where the day
+              <br />
+              <em className="italic text-rose">{siteContent.hero.titleAccent}</em>
+            </h1>
+
+            <p className="mt-8 max-w-md animate-fade-up text-[14.5px] leading-[1.95] text-taupe [animation-delay:260ms]">
               {siteContent.hero.description}
             </p>
-            <div className="flex animate-fade-up flex-wrap items-center gap-6 [animation-delay:450ms]">
-              <Button asChild size="lg" variant="light">
+
+            <div className="mt-10 flex animate-fade-up flex-wrap items-center gap-x-8 gap-y-5 [animation-delay:380ms]">
+              <Button asChild size="lg" variant="terracotta">
                 <Link href="/reserve">
                   Reserve a table
                   <ArrowUpRight className="size-4" strokeWidth={1.5} />
                 </Link>
               </Button>
-              <Link
-                href="/menu"
-                className="group inline-flex items-center gap-2.5 border-b border-cream/30 pb-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-cream/85 transition-colors hover:border-cream hover:text-cream"
-              >
-                Explore our menu
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.5} />
+              <Link href="/menu" className="link-elegant group">
+                Explore the menu
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-500 group-hover:translate-x-1"
+                  strokeWidth={1.5}
+                />
               </Link>
             </div>
-          </div>
-        </div>
 
-        <div className="mt-12 flex animate-fade-in items-center justify-between border-t border-cream/15 pt-5 text-[9px] uppercase tracking-[0.24em] text-cream/45 [animation-delay:600ms] sm:text-[10px]">
-          <span>Indiranagar · Bengaluru</span>
-          <span className="hidden sm:block">{siteContent.hero.footnote}</span>
-          <span className="flex items-center gap-2">
-            Scroll
-            <span className="inline-block h-4 w-px animate-pulse bg-cream/40" />
-          </span>
+            <dl className="mt-14 grid max-w-lg animate-fade-in grid-cols-3 gap-6 border-t border-gold/35 pt-6 [animation-delay:520ms]">
+              {[
+                { term: "Serving since", detail: "2019" },
+                { term: "Open daily", detail: "8 am – 11 pm" },
+                { term: "Find us", detail: "Indiranagar" },
+              ].map((item) => (
+                <div key={item.term}>
+                  <dd className="font-serif text-[22px] leading-none text-ink">
+                    {item.detail}
+                  </dd>
+                  <dt className="mt-2 text-[8px] uppercase leading-relaxed tracking-[0.22em] text-taupe">
+                    {item.term}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto max-w-[500px] lg:ml-auto lg:mr-0">
+              <div className="frame-gold">
+                <div className="relative aspect-[4/5] overflow-hidden bg-linen">
+                  <Image
+                    src={images.hero}
+                    alt="Sunlit café interior with marble tables and warm timber"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 40vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between text-[8px] uppercase tracking-[0.26em] text-taupe">
+                <span>The front room · 4 pm</span>
+                <span className="flex items-center gap-2">
+                  <span className="h-px w-6 bg-gold/60" />
+                  12.9784° N
+                </span>
+              </div>
+
+              <div className="absolute -left-7 top-10 hidden bg-porcelain p-2.5 lg:block">
+                <LogoMark className="size-16" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -25,28 +25,28 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isHome = pathname === "/";
-  const transparent = isHome && !scrolled;
-
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,box-shadow] duration-500",
-        transparent
-          ? "border-b border-transparent bg-transparent"
-          : "border-b border-espresso/10 bg-cream/92 backdrop-blur-md",
+        "fixed inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-500",
+        scrolled
+          ? "border-b border-ink/[0.07] bg-porcelain/90 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="shell flex h-[76px] items-center justify-between gap-6">
-        <Logo name={name} tone={transparent ? "light" : "dark"} />
+      <div className="shell flex h-[74px] items-center justify-between gap-6 lg:h-[88px]">
+        <Logo name={name} />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <nav
+          className="hidden items-center gap-9 lg:flex"
+          aria-label="Primary"
+        >
           {siteContent.nav.map((item) => {
             const active =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -56,19 +56,15 @@ export function Navbar({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative py-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors",
-                  transparent
-                    ? "text-cream/70 hover:text-cream"
-                    : "text-espresso/65 hover:text-espresso",
-                  active && (transparent ? "text-cream" : "text-espresso"),
+                  "relative py-1.5 text-[9.5px] font-normal uppercase tracking-[0.26em] transition-colors duration-300",
+                  active ? "text-rose" : "text-ink/60 hover:text-ink",
                 )}
               >
                 {item.label}
                 <span
                   className={cn(
-                    "absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-300",
-                    transparent ? "bg-cream" : "bg-espresso",
-                    active && "scale-x-100",
+                    "absolute inset-x-0 bottom-0 mx-auto h-px origin-center bg-gold transition-transform duration-500",
+                    active ? "scale-x-100" : "scale-x-0",
                   )}
                 />
               </Link>
@@ -77,67 +73,53 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-5">
-          <span
-            className={cn(
-              "hidden items-center gap-2 text-[10px] uppercase tracking-[0.16em] xl:flex",
-              transparent ? "text-cream/55" : "text-clay",
-            )}
-          >
+          <span className="hidden items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-taupe xl:flex">
             <span
               className={cn(
-                "size-1.5 rounded-full",
-                isOpen ? "bg-sage" : "bg-terracotta/70",
+                "size-1 rounded-full",
+                isOpen ? "bg-jade" : "bg-gold",
               )}
             />
             {openLabel}
           </span>
 
-          <Button
-            asChild
-            size="sm"
-            variant={transparent ? "light" : "default"}
-            className="hidden sm:inline-flex"
-          >
+          <span className="hidden h-4 w-px bg-ink/10 xl:block" />
+
+          <Button asChild size="sm" variant="outline" className="hidden sm:inline-flex">
             <Link href="/reserve">
-              Reserve a table
-              <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+              Reservations
+              <ArrowUpRight className="size-3" strokeWidth={1.5} />
             </Link>
           </Button>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger className="flex size-9 items-center justify-center lg:hidden">
-              <Menu
-                className={cn(
-                  "size-5",
-                  transparent ? "text-cream" : "text-espresso",
-                )}
-                strokeWidth={1.25}
-              />
+            <SheetTrigger className="-mr-2 flex size-10 items-center justify-center lg:hidden">
+              <Menu className="size-5 text-ink" strokeWidth={1.1} />
               <span className="sr-only">Open menu</span>
             </SheetTrigger>
-            <SheetContent className="bg-cream">
+            <SheetContent className="bg-porcelain">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <div className="pt-2">
+              <div className="pt-1">
                 <Logo name={name} />
               </div>
-              <nav className="mt-14 flex flex-col" aria-label="Mobile">
+              <nav className="mt-16 flex flex-col" aria-label="Mobile">
                 {siteContent.nav.map((item, index) => (
                   <SheetClose asChild key={item.href}>
                     <Link
                       href={item.href}
-                      className="group flex items-baseline justify-between border-b border-espresso/10 py-4"
+                      className="group flex items-baseline justify-between border-b border-ink/10 py-5"
                     >
-                      <span className="font-serif text-[28px] font-light tracking-[-0.02em] text-espresso">
+                      <span className="font-serif text-[30px] font-light leading-none tracking-[-0.01em] text-ink">
                         {item.label}
                       </span>
-                      <span className="text-[9px] uppercase tracking-[0.2em] text-clay/60">
+                      <span className="text-[8px] uppercase tracking-[0.24em] text-gold">
                         0{index + 1}
                       </span>
                     </Link>
                   </SheetClose>
                 ))}
               </nav>
-              <div className="mt-8">
+              <div className="mt-9">
                 <Button asChild className="w-full" size="lg">
                   <SheetClose asChild>
                     <Link href="/reserve">
@@ -147,15 +129,15 @@ export function Navbar({
                   </SheetClose>
                 </Button>
               </div>
-              <div className="mt-auto space-y-2 pt-10 text-xs leading-relaxed text-clay">
-                <p className="eyebrow text-[9px]">Come say hello</p>
+              <div className="mt-auto space-y-2 border-t border-ink/10 pt-6 text-[12px] leading-relaxed text-taupe">
+                <p className="eyebrow mb-3 text-[8px]">Come say hello</p>
                 <p>12, 100 Feet Road, Indiranagar</p>
                 <p>Bengaluru 560038</p>
-                <div className="flex items-center gap-2 pt-2 text-espresso/70">
+                <div className="flex items-center gap-2 pt-2 text-ink/70">
                   <span
                     className={cn(
-                      "size-1.5 rounded-full",
-                      isOpen ? "bg-sage" : "bg-terracotta/70",
+                      "size-1 rounded-full",
+                      isOpen ? "bg-jade" : "bg-gold",
                     )}
                   />
                   {openLabel}
@@ -168,4 +150,3 @@ export function Navbar({
     </header>
   );
 }
-

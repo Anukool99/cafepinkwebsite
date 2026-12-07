@@ -30,7 +30,7 @@ export function MenuNav({ categories }: { categories: MenuCategory[] }) {
   }, [categories]);
 
   return (
-    <div className="sticky top-[76px] z-30 border-y border-espresso/10 bg-cream/94 backdrop-blur-md">
+    <div className="sticky top-[76px] z-30 border-y border-espresso/10 bg-porcelain/94 backdrop-blur-md">
       <div className="shell flex items-center justify-between gap-6">
         <nav
           aria-label="Menu categories"
@@ -54,12 +54,12 @@ export function MenuNav({ categories }: { categories: MenuCategory[] }) {
           ))}
         </nav>
         <div className="hidden shrink-0 items-center gap-3 text-[9px] uppercase tracking-[0.16em] text-clay lg:flex">
-          <span className="flex size-[13px] items-center justify-center border border-[#5d7a4c]">
-            <span className="size-1.5 rounded-full bg-[#5d7a4c]" />
+          <span className="flex size-[13px] items-center justify-center border border-[#556b4a]">
+            <span className="size-1.5 rounded-full bg-[#556b4a]" />
           </span>
           Veg
-          <span className="ml-2 flex size-[13px] items-center justify-center border border-[#9c5a3c]">
-            <span className="h-0 w-0 border-x-[3.5px] border-b-[6px] border-x-transparent border-b-[#9c5a3c]" />
+          <span className="ml-2 flex size-[13px] items-center justify-center border border-[#8c2f39]">
+            <span className="h-0 w-0 border-x-[3.5px] border-b-[6px] border-x-transparent border-b-[#8c2f39]" />
           </span>
           Non-veg
         </div>

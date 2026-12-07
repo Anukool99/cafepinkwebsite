@@ -1,6 +1,6 @@
 .rdp-root {
-  --rdp-accent-color: #33251f;
-  --rdp-accent-background-color: #33251f;
+  --rdp-accent-color: #241b1e;
+  --rdp-accent-background-color: #241b1e;
   --rdp-day-height: 2.4rem;
   --rdp-day-width: 2.4rem;
   --rdp-day_button-height: 2.4rem;
@@ -14,8 +14,8 @@
   --rdp-weekday-padding: 0.4rem 0;
   --rdp-day_button-border-radius: 2px;
   margin: 0;
-  font-family: var(--font-dm-sans), ui-sans-serif, sans-serif;
-  color: #33251f;
+  font-family: var(--font-jost), ui-sans-serif, sans-serif;
+  color: #241b1e;
 }
 
 .rdp-months,
@@ -28,7 +28,7 @@
   display: flex;
   align-items: center;
   padding: 0.15rem 0.35rem 0.7rem;
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-cormorant), Georgia, serif;
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -51,16 +51,16 @@
   justify-content: center;
   height: 2rem;
   width: 2rem;
-  border: 1px solid rgba(51, 37, 31, 0.14);
+  border: 1px solid rgba(36, 27, 30, 0.14);
   border-radius: 2px;
-  color: #33251f;
+  color: #241b1e;
   background: transparent;
   transition: background-color 0.2s ease;
 }
 
 .rdp-button_previous:hover,
 .rdp-button_next:hover {
-  background-color: #e9e2d8;
+  background-color: #ede4dc;
 }
 
 .rdp-chevron {
@@ -70,7 +70,7 @@
 }
 
 .rdp-weekdays {
-  border-bottom: 1px solid rgba(51, 37, 31, 0.1);
+  border-bottom: 1px solid rgba(36, 27, 30, 0.1);
   padding-bottom: 0.3rem;
   margin-bottom: 0.2rem;
 }
@@ -80,7 +80,7 @@
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8b7665;
+  color: #8c7b74;
   opacity: 1;
 }
 
@@ -95,21 +95,21 @@
 }
 
 .rdp-day_button:hover:not(:disabled) {
-  background-color: #e9e2d8;
+  background-color: #ede4dc;
 }
 
 .rdp-today:not(.rdp-selected) .rdp-day_button {
-  box-shadow: inset 0 0 0 1px rgba(51, 37, 31, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(36, 27, 30, 0.3);
 }
 
 .rdp-selected .rdp-day_button {
-  background-color: #33251f;
-  color: #f8f5ef;
+  background-color: #241b1e;
+  color: #fcfaf7;
 }
 
 .rdp-selected:hover .rdp-day_button {
-  background-color: #4a382f;
-  color: #f8f5ef;
+  background-color: #3b2e31;
+  color: #fcfaf7;
 }
 
 .rdp-disabled .rdp-day_button {
@@ -118,5 +118,5 @@
 }
 
 .rdp-outside {
-  color: #8b7665;
+  color: #8c7b74;
 }

@@ -20,18 +20,29 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-6",
+        "flex flex-col gap-8",
         align === "center" && "items-center text-center",
         action && "lg:flex-row lg:items-end lg:justify-between",
         className,
       )}
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
-        <p className={cn("eyebrow", light && "text-cream/45")}>{kicker}</p>
+        <div
+          className={cn(
+            "flex items-center gap-3.5",
+            align === "center" && "justify-center",
+          )}
+        >
+          <span
+            className={cn("h-px w-8 bg-gold/70", light && "bg-gold/50")}
+            aria-hidden
+          />
+          <p className={cn("eyebrow", light && "text-cream/50")}>{kicker}</p>
+        </div>
         <h2
           className={cn(
-            "display mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)]",
-            light ? "text-cream" : "text-espresso",
+            "display mt-5 text-[clamp(2.15rem,4.6vw,3.6rem)]",
+            light ? "text-cream" : "text-ink",
           )}
         >
           {title}
@@ -39,8 +50,8 @@ export function SectionHeading({
         {description && (
           <p
             className={cn(
-              "mt-5 max-w-xl text-[14px] leading-relaxed",
-              light ? "text-cream/60" : "text-clay",
+              "mt-6 max-w-xl text-[13.5px] leading-[1.95]",
+              light ? "text-cream/55" : "text-taupe",
               align === "center" && "mx-auto",
             )}
           >

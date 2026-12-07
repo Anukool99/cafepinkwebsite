@@ -1,28 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 
 import { Toaster } from "@/components/ui/toaster";
 import { getStore } from "@/lib/data";
 import { images } from "@/lib/config/content";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-cormorant",
   display: "swap",
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
 });
 
-const dmSans = DM_Sans({
+const jost = Jost({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-jost",
   display: "swap",
+  weight: ["300", "400", "500"],
 });
 
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
-  themeColor: "#f8f5ef",
+  themeColor: "#fcfaf7",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${fraunces.variable} ${dmSans.variable} min-h-screen bg-cream font-sans text-espresso antialiased`}
+        className={`${cormorant.variable} ${jost.variable} min-h-screen bg-porcelain font-sans text-ink antialiased`}
       >
         {children}
         <Toaster />
