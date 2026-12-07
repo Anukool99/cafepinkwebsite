@@ -28,6 +28,7 @@
 
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), ui-serif, "Times New Roman", serif;
+  --font-script: var(--font-great-vibes), "Segoe Script", cursive;
 
   --radius-xs: 0px;
   --radius-sm: 0px;

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-import { LogoMark } from "@/components/site/logo";
+import { LogoEmblem } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
 import { siteContent, images } from "@/lib/config/content";
 
@@ -20,10 +20,14 @@ export function Hero() {
       <div className="shell relative">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <div className="flex animate-fade-in items-center gap-4">
-              <LogoMark className="size-11" />
-              <span className="h-px w-10 bg-gold/60" />
-              <p className="eyebrow text-[8px]">{siteContent.hero.kicker}</p>
+            <div className="flex animate-fade-in items-center gap-5 sm:gap-7">
+              <LogoEmblem className="size-[104px] sm:size-[124px]" />
+              <div>
+                <p className="eyebrow text-[8px]">{siteContent.hero.kicker}</p>
+                <p className="mt-3 max-w-[10rem] font-serif text-[14px] italic leading-relaxed text-taupe">
+                  Café &amp; kitchen, Indiranagar
+                </p>
+              </div>
             </div>
 
             <h1 className="display mt-8 animate-fade-up text-[clamp(3.3rem,7.2vw,6.4rem)] text-ink [animation-delay:120ms]">
@@ -92,10 +96,6 @@ export function Hero() {
                   <span className="h-px w-6 bg-gold/60" />
                   12.9784° N
                 </span>
-              </div>
-
-              <div className="absolute -left-7 top-10 hidden bg-porcelain p-2.5 lg:block">
-                <LogoMark className="size-16" />
               </div>
             </div>
           </div>

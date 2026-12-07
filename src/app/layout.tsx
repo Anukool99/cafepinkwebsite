@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
 
 import { Toaster } from "@/components/ui/toaster";
 import { getStore } from "@/lib/data";
@@ -19,6 +19,13 @@ const jost = Jost({
   variable: "--font-jost",
   display: "swap",
   weight: ["300", "400", "500"],
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  variable: "--font-great-vibes",
+  display: "swap",
+  weight: "400",
 });
 
 export const dynamic = "force-dynamic";
@@ -62,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${cormorant.variable} ${jost.variable} min-h-screen bg-porcelain font-sans text-ink antialiased`}
+        className={`${cormorant.variable} ${jost.variable} ${greatVibes.variable} min-h-screen bg-porcelain font-sans text-ink antialiased`}
       >
         {children}
         <Toaster />

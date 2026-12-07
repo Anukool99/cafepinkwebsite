@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 
-import { Logo } from "@/components/site/logo";
+import { LogoEmblem } from "@/components/site/logo";
 import type { CafeSettings } from "@/lib/types";
 import { whatsAppLink } from "@/lib/utils";
 import { siteContent } from "@/lib/config/content";
@@ -16,8 +16,11 @@ export function Footer({ settings }: { settings: CafeSettings }) {
       <div className="shell relative z-[2] py-18 lg:py-24">
         <div className="grid gap-14 border-b border-cream/10 pb-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo name={settings.name} tone="light" />
-            <p className="mt-7 max-w-xs text-[12.5px] leading-[1.95] text-cream/50">
+            <LogoEmblem name={settings.name} tone="light" className="size-[132px]" />
+            <p className="mt-6 text-[8px] uppercase tracking-[0.4em] text-cream/35">
+              Café &amp; Kitchen
+            </p>
+            <p className="mt-5 max-w-xs text-[12.5px] leading-[1.95] text-cream/50">
               {settings.description}
             </p>
             <div className="mt-8 flex items-center gap-3">
