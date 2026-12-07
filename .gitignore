@@ -44,3 +44,10 @@ next-env.d.ts
 .data/
 public/uploads/
 
+
+# local dev log
+dev.log
+
+# allow the committed env template
+!.env.example
+
